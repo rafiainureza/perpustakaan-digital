@@ -2,6 +2,9 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { BooksModule } from './modules/books/books.module';
+import { MembersModule } from './modules/members/members.module';
+import { LoansModule } from './modules/loans/loans.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,6 +18,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'perpustakaan-digital',
     }),
+    BooksModule,
+    MembersModule,
+    LoansModule,
   ],
   controllers: [AppController],
   providers: [AppService],
